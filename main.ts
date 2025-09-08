@@ -27,38 +27,36 @@ function getBinaryValues(val: number): number[] {
 }
 
 function setBinaryLeds (x: number, leds: number[]) {
+    interface TBinaryDisplayMap {
+        [binary: number]: number;
+    }
+    const binaryDisplayMap: TBinaryDisplayMap = {
+        8: 1,
+        4: 2,
+        2: 3,
+        1: 4
+    }
     for (let y = 1; y <= 4; y++) {
         led.unplot(x, y)
     }
     leds.forEach(function (val) {
-        if (val == 8) {
-            led.plot(x, 1)
-        }
-        if (val == 4) {
-            led.plot(x, 2)
-        }
-        if (val == 2) {
-            led.plot(x, 3)
-        }
-        if (val == 1) {
-            led.plot(x, 4)
-        }
+        led.plot(x, binaryDisplayMap[val])
     })
 }
 
 function displayHours () {
     const digits = getDigits(hours)
     const tenValues = getBinaryValues(digits[0])
-    setBinaryLeds(0, tenValues)
     const oneValues = getBinaryValues(digits[1])
+    setBinaryLeds(0, tenValues)
     setBinaryLeds(1, oneValues)
 }
 
 function displayMinutes() {
     const digits = getDigits(minutes)
     const tenValues = getBinaryValues(digits[0])
-    setBinaryLeds(3, tenValues)
     const oneValues = getBinaryValues(digits[1])
+    setBinaryLeds(3, tenValues)
     setBinaryLeds(4, oneValues)
 }
 
@@ -68,7 +66,6 @@ function displaySeconds() {
     // just show the ten digit
     setBinaryLeds(2, tenValues)
     led.toggle(2, 0)
-    console.log(seconds)
 }
 
 // A Button - set the hours
