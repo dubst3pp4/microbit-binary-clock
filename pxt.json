@@ -2,10 +2,7 @@
     "name": "Binary Clock",
     "description": "",
     "dependencies": {
-        "core": "*",
-        "radio": "*",
-        "microphone": "*",
-        "microbit-pxt-timeanddate": "github:bsiever/microbit-pxt-timeanddate#v2.0.33"
+        "core": "*"
     },
     "files": [
         "main.blocks",
