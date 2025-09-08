@@ -101,22 +101,19 @@ input.onButtonPressed(Button.AB, function () {
 
 basic.forever(function () {
     basic.pause(1000)
-    if (seconds < 59) {
-        seconds = seconds + 1
-    } else {
+    seconds = seconds + 1
+    if (seconds > 60) {
         seconds = 0
-        if (minutes < 59) {
-            minutes = minutes + 1
-        } else {
-            minutes = 0
-            if (hours < 23) {
-                hours = hours + 1
-            } else {
-                hours = 0
-            }
-            displayHours()
-        }
-        displayMinutes()
+        minutes = minutes + 1
+    } 
+    if (minutes > 60) {
+        minutes = 0
+        hours = hours + 1
     }
+    if (hours > 24) {
+        hours = 0
+    }
+    displayHours()
+    displayMinutes()
     displaySeconds()
 })
