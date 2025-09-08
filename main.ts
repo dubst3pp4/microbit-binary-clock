@@ -26,7 +26,7 @@ function getBinaryValues(val: number): number[] {
     return values
 }
 
-function setBinaryLeds (x: number, leds: any[]) {
+function setBinaryLeds (x: number, leds: number[]) {
     for (let y = 1; y <= 4; y++) {
         led.unplot(x, y)
     }
