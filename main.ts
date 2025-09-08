@@ -1,3 +1,9 @@
+/**
+ * SPDX-FileCopyrightText: Marc Hanisch
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * This project implements a Binary Coded Decimal (BCD) clock for the BBC micro:bit.
+ */
 let seconds = 0
 let hours = 0
 let minutes = 0
@@ -14,7 +20,7 @@ function getDigits(val: number): number[] {
 }
 
 // get an array of binary values from a number
-function getBinaryValues(val: number): number[] {
+function getBinaryDecimal(val: number): number[] {
     let values: number[] = []
     const binaryValues = [8, 4, 2, 1]
     binaryValues.forEach((binary) => {
@@ -26,7 +32,7 @@ function getBinaryValues(val: number): number[] {
     return values
 }
 
-function setBinaryLeds (x: number, leds: number[]) {
+function plotBinary (x: number, binaryDecimal: number[]) {
     interface TBinaryDisplayMap {
         [binary: number]: number;
     }
@@ -39,32 +45,32 @@ function setBinaryLeds (x: number, leds: number[]) {
     for (let y = 1; y <= 4; y++) {
         led.unplot(x, y)
     }
-    leds.forEach(function (val) {
+    binaryDecimal.forEach(function (val) {
         led.plot(x, binaryDisplayMap[val])
     })
 }
 
 function displayHours () {
     const digits = getDigits(hours)
-    const tenValues = getBinaryValues(digits[0])
-    const oneValues = getBinaryValues(digits[1])
-    setBinaryLeds(0, tenValues)
-    setBinaryLeds(1, oneValues)
+    const tenValues = getBinaryDecimal(digits[0])
+    const oneValues = getBinaryDecimal(digits[1])
+    plotBinary(0, tenValues)
+    plotBinary(1, oneValues)
 }
 
 function displayMinutes() {
     const digits = getDigits(minutes)
-    const tenValues = getBinaryValues(digits[0])
-    const oneValues = getBinaryValues(digits[1])
-    setBinaryLeds(3, tenValues)
-    setBinaryLeds(4, oneValues)
+    const tenValues = getBinaryDecimal(digits[0])
+    const oneValues = getBinaryDecimal(digits[1])
+    plotBinary(3, tenValues)
+    plotBinary(4, oneValues)
 }
 
 function displaySeconds() {
     const digits = getDigits(seconds)
-    const tenValues = getBinaryValues(digits[0])
+    const tenValues = getBinaryDecimal(digits[0])
     // just show the ten digit
-    setBinaryLeds(2, tenValues)
+    plotBinary(2, tenValues)
     led.toggle(2, 0)
 }
 
